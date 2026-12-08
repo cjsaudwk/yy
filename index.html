@@ -1,1 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캐릭터 및 프롤로그 웹툰</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h2.section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        /* 캐릭터 5개 그리드 */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .character-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .character-card:hover {
+            border-color: #333333;
+            transform: translateY(-4px);
+        }
+        .character-card.active {
+            border-color: #000000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+        .character-name {
+            padding: 12px 8px;
+            font-weight: 700;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .character-card img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+            background-color: #f1f1f1;
+        }
+        /* 캐릭터 상세 정보 큰 사각형 화면 */
+        .detail-box {
+            border: 2px solid #111111;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 70px;
+            min-height: 280px;
+            background-color: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-placeholder {
+            color: #888888;
+            font-size: 16px;
+        }
+        .detail-content {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            align-items: center;
+        }
+        .detail-content img {
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+        .detail-text h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+        .detail-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444444;
+            white-space: pre-line;
+        }
+        /* 프롤로그 웹툰 영역 */
+        .webtoon-section {
+            margin-top: 40px;
+        }
+        .webtoon-title {
+            font-size: 36px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .webtoon-container {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .webtoon-container img {
+            width: 100%;
+            display: block;
+        }
+        /* 모바일 화면 대응 */
+        @media (max-width: 768px) {
+            .character-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .detail-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
 
+    <!-- 1. 캐릭터 보기 -->
+    <h2 class="section-title">캐릭터 보기</h2>
+
+    <!-- 2. 다섯 개의 네모 상자 -->
+    <div class="character-grid">
+        <div class="character-card" onclick="showDetail(0, this)">
+            <div class="character-name">채은별</div>
+            <img src="a1.png" alt="채은별">
+        </div>
+        <div class="character-card" onclick="showDetail(1, this)">
+            <div class="character-name">백하루</div>
+            <img src="b1.png" alt="백하루">
+        </div>
+        <div class="character-card" onclick="showDetail(2, this)">
+            <div class="character-name">하디노</div>
+            <img src="c1.png" alt="하디노">
+        </div>
+        <div class="character-card" onclick="showDetail(3, this)">
+            <div class="character-name">송지나</div>
+            <img src="d1.png" alt="송지나">
+        </div>
+        <div class="character-card" onclick="showDetail(4, this)">
+            <div class="character-name">한시우</div>
+            <img src="e1.png" alt="한시우">
+        </div>
+    </div>
+
+    <!-- 3. 상세 정보 큰 사각형 화면 -->
+    <div class="detail-box" id="detailBox">
+        <p class="detail-placeholder">위 캐릭터 상자를 클릭하면 상세 정보가 여기에 표시됩니다.</p>
+    </div>
+
+    <!-- 4. 프롤로그 웹툰 보기 -->
+    <div class="webtoon-section">
+        <h1 class="webtoon-title">프롤로그 웹툰 보기</h1>
+        <div class="webtoon-container">
+            <img src="01.png" alt="웹툰 01">
+            <img src="02.png" alt="웹툰 02">
+            <img src="03.png" alt="웹툰 03">
+            <img src="04.png" alt="웹툰 04">
+            <img src="05.png" alt="웹툰 05">
+            <img src="06.png" alt="웹툰 06">
+            <img src="07.png" alt="웹툰 07">
+            <img src="08.png" alt="웹툰 08">
+            <img src="09.png" alt="웹툰 09">
+            <img src="10.png" alt="웹툰 10">
+            <img src="11.png" alt="웹툰 11">
+            <img src="12.png" alt="웹툰 12">
+        </div>
+    </div>
+
+    <script>
+        // 캐릭터별 상세 정보 데이터 (이 부분을 수정해서 내용을 채워 넣으세요)
+        const characters = [
+            {
+                name: "채은별",
+                img: "a1.png",
+                desc: "여기에 채은별의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+            },
+            {
+                name: "백하루",
+                img: "b1.png",
+                desc: "여기에 백하루의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+            },
+            {
+                name: "하디노",
+                img: "c1.png",
+                desc: "여기에 하디노의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+            },
+            {
+                name: "송지나",
+                img: "d1.png",
+                desc: "여기에 송지나의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+            },
+            {
+                name: "한시우",
+                img: "e1.png",
+                desc: "여기에 한시우의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+            }
+        ];
+
+        function showDetail(index, element) {
+            // 선택된 카드 테두리 강조
+            document.querySelectorAll('.character-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            element.classList.add('active');
+
+            // 상세 정보 박스 업데이트
+            const char = characters[index];
+            const detailBox = document.getElementById('detailBox');
+            detailBox.innerHTML = `
+                <div class="detail-content">
+                    <img src="${char.img}" alt="${char.name}">
+                    <div class="detail-text">
+                        <h3>${char.name}</h3>
+                        <p>${char.desc}</p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
