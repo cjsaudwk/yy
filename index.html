@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>캐릭터 및 프롤로그 웹툰</title>
+    <title>크랙대 밴드부 - 캐릭터 및 프롤로그 웹툰</title>
     <style>
         * {
             box-sizing: border-box;
@@ -11,7 +11,7 @@
             padding: 0;
         }
         body {
-            background-color: #ffffff;
+            background-color: #e9ecef;
             color: #111111;
             font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             padding: 40px 20px;
@@ -23,8 +23,8 @@
             font-weight: 800;
             margin-bottom: 24px;
             text-align: center;
+            color: #212529;
         }
-        /* 캐릭터 5개 그리드 */
         .character-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -32,78 +32,103 @@
             margin-bottom: 24px;
         }
         .character-card {
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
+            border: 2px solid #ced4da;
+            border-radius: 12px;
             overflow: hidden;
             cursor: pointer;
             transition: all 0.2s ease;
             background-color: #ffffff;
             text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
         }
         .character-card:hover {
-            border-color: #333333;
+            border-color: #495057;
             transform: translateY(-4px);
         }
         .character-card.active {
-            border-color: #000000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border-color: #111111;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
         }
         .character-name {
             padding: 12px 8px;
             font-weight: 700;
             font-size: 16px;
             background-color: #f8f9fa;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid #dee2e6;
         }
         .character-card img {
             width: 100%;
             aspect-ratio: 3 / 4;
             object-fit: cover;
             display: block;
-            background-color: #f1f1f1;
+            background-color: #f1f3f5;
         }
-        /* 캐릭터 상세 정보 큰 사각형 화면 */
         .detail-box {
-            border: 2px solid #111111;
-            border-radius: 12px;
-            padding: 30px;
+            border: 2px solid #212529;
+            border-radius: 14px;
+            padding: 32px;
             margin-bottom: 70px;
-            min-height: 280px;
-            background-color: #fafafa;
+            min-height: 320px;
+            background-color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .detail-placeholder {
-            color: #888888;
-            font-size: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
         }
         .detail-content {
             display: flex;
-            gap: 30px;
+            gap: 32px;
             width: 100%;
-            align-items: center;
+            align-items: flex-start;
         }
         .detail-content img {
-            width: 220px;
-            height: 280px;
+            width: 230px;
+            height: 300px;
             object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            background-color: #fff;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+            background-color: #f8f9fa;
             flex-shrink: 0;
         }
+        .detail-text {
+            flex: 1;
+        }
+        .detail-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
         .detail-text h3 {
-            font-size: 26px;
-            margin-bottom: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            color: #111111;
+        }
+        .detail-meta {
+            font-size: 15px;
+            font-weight: 600;
+            color: #495057;
+            background-color: #f1f3f5;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .detail-fav {
+            font-size: 14px;
+            color: #2b8a3e;
+            background-color: #ebfbee;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 16px;
+            font-weight: 600;
         }
         .detail-text p {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #444444;
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: #343a40;
             white-space: pre-line;
         }
-        /* 프롤로그 웹툰 영역 */
         .webtoon-section {
             margin-top: 40px;
         }
@@ -112,37 +137,41 @@
             font-weight: 900;
             text-align: center;
             margin-bottom: 30px;
+            color: #212529;
         }
         .webtoon-container {
             max-width: 720px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
         }
         .webtoon-container img {
             width: 100%;
             display: block;
         }
-        /* 모바일 화면 대응 */
         @media (max-width: 768px) {
             .character-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
             .detail-content {
                 flex-direction: column;
-                text-align: center;
+                align-items: center;
+                text-align: left;
+            }
+            .detail-header {
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. 캐릭터 보기 -->
     <h2 class="section-title">캐릭터 보기</h2>
 
-    <!-- 2. 다섯 개의 네모 상자 -->
     <div class="character-grid">
-        <div class="character-card" onclick="showDetail(0, this)">
+        <div class="character-card active" onclick="showDetail(0, this)">
             <div class="character-name">채은별</div>
             <img src="a1.png" alt="채은별">
         </div>
@@ -164,12 +193,8 @@
         </div>
     </div>
 
-    <!-- 3. 상세 정보 큰 사각형 화면 -->
-    <div class="detail-box" id="detailBox">
-        <p class="detail-placeholder">위 캐릭터 상자를 클릭하면 상세 정보가 여기에 표시됩니다.</p>
-    </div>
+    <div class="detail-box" id="detailBox"></div>
 
-    <!-- 4. 프롤로그 웹툰 보기 -->
     <div class="webtoon-section">
         <h1 class="webtoon-title">프롤로그 웹툰 보기</h1>
         <div class="webtoon-container">
@@ -189,55 +214,71 @@
     </div>
 
     <script>
-        // 캐릭터별 상세 정보 데이터 (이 부분을 수정해서 내용을 채워 넣으세요)
         const characters = [
             {
                 name: "채은별",
+                meta: "22세 · 여 · 크랙대 국어국문학과 3학년 · 보컬",
+                fav: "최애 밴드: 체리필터 / 최애곡: 낭만 고양이",
                 img: "a1.png",
-                desc: "여기에 채은별의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+                desc: "밴드부의 최고령자이자 기둥을 맡고 있는 메인 보컬. 언제나 온화하게 감은 눈과 누구에게나 건네는 나긋나긋한 존댓말 덕분에 얼핏 보면 천사 같은 선배로 보인다.\n\n하지만 그 평화로운 미소 뒤에는 무시무시한 반전이 숨어 있다. 백하루가 사고를 치거나 부원들이 연습을 빼먹는 순간, 감겨 있던 눈이 번쩍 뜨이며 주변에 잡히는 기타 스탠드나 주먹으로 동아리방을 순식간에 제압해 버리는 무력 최강자다. 평소엔 누구보다 다정하지만 선을 넘는 순간 '낭만 고양이'가 아닌 '야생 호랑이'로 돌변한다."
             },
             {
                 name: "백하루",
+                meta: "21세 · 여 · 크랙대 통계학과 2학년 · 리듬기타",
+                fav: "최애 밴드: OneRepublic / 최애곡: Sunshine",
                 img: "b1.png",
-                desc: "여기에 백하루의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+                desc: "숨 쉬는 것보다 장난치는 게 더 중요한 밴드부 공식 트러블메이커. 타고난 메스가키 기질로 부원들을 약 올리고 골탕 먹이는 데 100%의 에너지를 쏟으며, 정작 합주 시간만 되면 귀신같이 핑계를 대고 튄다.\n\n통계학과답게 '오늘 땡땡이를 쳤을 때 채은별 선배에게 걸릴 확률'을 매번 계산하지만, 결과는 늘 백발백중 참교육이다. 매일 맞으면서도 해맑게 반말로 깐족거리는 탓에 동아리방에 비명 소리가 끊이지 않게 만드는 주범."
             },
             {
                 name: "하디노",
+                meta: "20세 · 크랙대 식품영양학과 1학년 · 드럼",
+                fav: "최애 밴드: AKMU(악뮤) / 최애곡: DINOSAUR",
                 img: "c1.png",
-                desc: "여기에 하디노의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+                desc: "밴드부의 귀여운 막내이자 파워풀한 드럼 담당. 공룡을 향한 애정이 지나쳐 사계절 내내 공룡 잠옷(인형탈 옷)을 입고 캠퍼스를 활보하며, 말끝마다 '크앙!'을 붙이는 독특한 말버릇이 있다.\n\n낯을 가릴 땐 깍듯하게 존댓말을 쓰다가도 조금만 친해지면 금세 반말 모드로 전환된다. 식품영양학과에 재학 중이면서 정작 본인은 지독한 육식파라, 식단에 야채가 올라오면 공룡처럼 포효하며 화를 낸다."
             },
             {
                 name: "송지나",
+                meta: "21세 · 여 · 크랙대 문헌정보학과 2학년 · 키보드",
+                fav: "최애 가수: 타미 테럴 / 최애곡: Ain't No Mountain High Enough",
                 img: "d1.png",
-                desc: "여기에 송지나의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+                desc: "혈관에 피 대신 아메리카노가 흐른다고 해도 과언이 아닌 만성 피로 키보디스트. 항상 반쯤 풀린 눈과 나른한 퇴폐미를 풍기며, 세상에서 가장 싫어하는 단어는 '열정'과 '추가 연습'이다.\n\n귀찮은 일은 어떻게든 피하려 들고, 동아리에 조금이라도 큰일이 터지면 제일 먼저 바닥에 엎드려 절망부터 한다. 존댓말과 반말이 묘하게 섞인 나른한 반존대가 특징이며, 피곤함에 절어 있다가도 건반 앞에 앉으면 의외로 감미로운 연주를 들려준다."
             },
             {
                 name: "한시우",
+                meta: "21세 · 여 · 크랙대 조소과 2학년 · 베이스 기타",
+                fav: "최애 가수: 프레디 머큐리(퀸) / 최애곡: We Will Rock You",
                 img: "e1.png",
-                desc: "여기에 한시우의 나이, 성격, 특징 등 상세 정보를 입력하세요."
+                desc: "뼈와 영혼까지 록 스피릿으로 가득 찬 베이스 기타리스트. 만화 '디트로이트 메탈 시티'를 보고 록의 세계에 입문한 뒤, 일상 대화조차 전부 록 콘서트 멘트처럼 내뱉는 중증 록 덕후다.\n\n조소과 전공을 살려 온갖 징과 가죽을 깎고 꿰매 무대 의상을 직접 제작해 입고 다닌다. 거침없는 반말과 과장된 록커 말투 때문에 주변 사람들이 기에 눌리곤 하지만, 본인은 그저 오늘도 캠퍼스에 록의 영혼을 전파하고 있을 뿐이다."
             }
         ];
 
         function showDetail(index, element) {
-            // 선택된 카드 테두리 강조
             document.querySelectorAll('.character-card').forEach(card => {
                 card.classList.remove('active');
             });
-            element.classList.add('active');
+            if (element) {
+                element.classList.add('active');
+            }
 
-            // 상세 정보 박스 업데이트
             const char = characters[index];
             const detailBox = document.getElementById('detailBox');
             detailBox.innerHTML = `
                 <div class="detail-content">
                     <img src="${char.img}" alt="${char.name}">
                     <div class="detail-text">
-                        <h3>${char.name}</h3>
+                        <div class="detail-header">
+                            <h3>${char.name}</h3>
+                            <span class="detail-meta">${char.meta}</span>
+                        </div>
+                        <div class="detail-fav">🎵 ${char.fav}</div>
                         <p>${char.desc}</p>
                     </div>
                 </div>
             `;
         }
+
+        // 페이지 로드 시 첫 번째 캐릭터(채은별) 자동 표시
+        showDetail(0, document.querySelector('.character-card'));
     </script>
 
 </body>
